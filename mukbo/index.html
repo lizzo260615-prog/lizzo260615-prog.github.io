@@ -31,7 +31,7 @@
   </div>
 </div></div>
 <script>
-  var B = "Build/", N = "Web", V = "?v=0.3.0";
+  var B = "Build/", N = "Web", V = "?v=0.4.0";
   var load = document.getElementById("load"), fill = document.getElementById("fill"), msg = document.getElementById("msg"), err = document.getElementById("err");
   function fail(m) { msg.textContent = "The game could not start."; err.textContent = m; load.style.display = "flex"; }
   // Start at the game's own 1080 x 2337 shape. Unity then draws at the screen's resolution (never above 2337 lines).
@@ -51,7 +51,7 @@
       streamingAssetsUrl: "StreamingAssets",
       companyName: "LIZZO GAMES",
       productName: "Mukbo Blast",
-      productVersion: "0.3.0",
+      productVersion: "0.4.0",
       showBanner: function (m, type) { if (type === "error") fail(m); else console.warn(m); }
     }, function (p) {
       fill.style.width = Math.round(p * 100) + "%";
