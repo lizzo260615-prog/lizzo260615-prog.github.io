@@ -37,6 +37,9 @@
   // Start at the game's own 1080 x 2337 shape. Unity then draws at the screen's resolution (never above 2337 lines).
   var cv = document.getElementById("unity-canvas");
   cv.width = 1080; cv.height = 2337;
+  // Unity ignores clicks while it thinks the window is in the background. Wake it on hover and on every press.
+  function wake() { window.focus(); cv.focus({ preventScroll: true }); window.dispatchEvent(new FocusEvent("focus")); }
+  ["pointerenter", "pointerdown", "touchstart"].forEach(function (t) { cv.addEventListener(t, wake, { capture: true, passive: true }); });
   var s = document.createElement("script");
   s.src = B + N + ".loader.js" + V;
   s.onload = function () {
